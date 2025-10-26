@@ -1,0 +1,180 @@
+@baseUrl = https://localhost:7148
+
+### ==========================================
+### Users API - Complete CRUD Operations
+### ==========================================
+
+### Get All Users
+GET {{baseUrl}}/api/users
+Accept: application/json
+
+###
+
+### Get User by ID (Replace 1 with actual ID)
+GET {{baseUrl}}/api/users/1
+Accept: application/json
+
+###
+
+### Create New User
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john.doe@example.com",
+  "phone": "+1234567890"
+}
+
+###
+
+### Create Another User
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Jane Smith",
+  "email": "jane.smith@example.com",
+  "phone": "+1987654321"
+}
+
+###
+
+### Update User (Replace ID in URL and body)
+PUT {{baseUrl}}/api/users/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "John Doe Updated",
+  "email": "john.updated@example.com",
+  "phone": "+1234567890"
+}
+
+###
+
+### Delete User (Replace 1 with actual ID)
+DELETE {{baseUrl}}/api/users/1
+
+###
+
+### ==========================================
+### Products API - Complete CRUD Operations
+### ==========================================
+
+### Get All Products
+GET {{baseUrl}}/api/products
+Accept: application/json
+
+###
+
+### Get Product by ID (Replace 1 with actual ID)
+GET {{baseUrl}}/api/products/1
+Accept: application/json
+
+###
+
+### Create New Product
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "description": "High-performance laptop for developers",
+  "price": 1299.99,
+  "stock": 50
+}
+
+###
+
+### Create Another Product
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "description": "Ergonomic wireless mouse",
+  "price": 29.99,
+  "stock": 150
+}
+
+###
+
+### Create More Products
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Mechanical Keyboard",
+  "description": "RGB mechanical gaming keyboard",
+  "price": 149.99,
+  "stock": 75
+}
+
+###
+
+### Update Product (Replace ID in URL and body)
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Gaming Laptop",
+  "description": "High-performance gaming laptop with RTX 4080",
+  "price": 1599.99,
+  "stock": 30
+}
+
+###
+
+### Delete Product (Replace 1 with actual ID)
+DELETE {{baseUrl}}/api/products/1
+
+###
+
+### ==========================================
+### Testing Scenarios
+### ==========================================
+
+### Test: Create User without Email (Should Fail - Validation)
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Invalid User",
+  "phone": "+1234567890"
+}
+
+###
+
+### Test: Update User with ID Mismatch (Should Fail - Bad Request)
+PUT {{baseUrl}}/api/users/1
+Content-Type: application/json
+
+{
+  "id": 999,
+  "name": "Mismatch User",
+  "email": "mismatch@example.com",
+  "phone": "+1234567890"
+}
+
+###
+
+### Test: Get Non-Existent User (Should Return 404)
+GET {{baseUrl}}/api/users/9999
+Accept: application/json
+
+###
+
+### Test: Create Product with Negative Price (Should Fail - Validation)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Invalid Product",
+  "description": "This should fail",
+  "price": -10.99,
+  "stock": 50
+}
+
+###

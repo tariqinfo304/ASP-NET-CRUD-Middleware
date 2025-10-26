@@ -1,0 +1,4 @@
+dotnet run --launch-profile "https"
+
+
+https://localhost:7205/swagger/index.html
